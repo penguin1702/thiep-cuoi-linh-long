@@ -285,7 +285,7 @@ body:has(.intro:not(.gone)){overflow:hidden}
 .letterpage{transform-origin:50% 50vh}
 .letterpage.zooming{transition:transform 2.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease}
 .letterpage.zoomstart{transform:scale(.86);opacity:0}
-.letter{position:relative;max-width:640px;margin:-36px auto 0;margin-inline:max(10px, calc((100% - 640px) / 2));z-index:1;border-radius:3px;box-shadow:0 10px 40px rgba(46,51,36,.18),0 1px 0 rgba(255,255,255,.7) inset;
+.letter{position:relative;max-width:640px;margin:0 auto;margin-inline:max(10px, calc((100% - 640px) / 2));z-index:1;border-radius:3px;box-shadow:0 10px 40px rgba(46,51,36,.18),0 1px 0 rgba(255,255,255,.7) inset;
   background:
     linear-gradient(to bottom,transparent calc(33.3% - 1px),rgba(46,51,36,.07) 33.3%,rgba(255,255,255,.7) calc(33.3% + 1px),transparent calc(33.3% + 3px),transparent calc(66.6% - 1px),rgba(46,51,36,.07) 66.6%,rgba(255,255,255,.7) calc(66.6% + 1px),transparent calc(66.6% + 3px)),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
@@ -305,23 +305,6 @@ body:has(.intro:not(.gone)){overflow:hidden}
 .reveal-pre{opacity:.15;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal-pre.in{opacity:1;transform:none}
 
-/* Closing: fold the letter */
-.closing{position:relative;height:260vh;border-top:0!important}
-.cl-sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-content:center;gap:26px;overflow:hidden;padding-inline:max(16px, env(safe-area-inset-left,0px))}
-.cl-hint{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.cl-env{position:relative;width:min(80vw,360px);aspect-ratio:10/7;margin-top:22vh;perspective:1200px}
-.cl-back{position:absolute;inset:0;border-radius:4px;filter:brightness(.82);box-shadow:0 20px 36px rgba(46,51,36,.3)}
-.cl-letter{position:absolute;left:5%;right:5%;top:5%;height:92%;z-index:2;background:#FBF9F1;border-radius:2px;box-shadow:0 2px 10px rgba(46,51,36,.15);padding:8% 9% 0;display:grid;align-content:start;gap:8px;transform:translateY(-72%);will-change:transform}
-.cl-letter i{display:block;height:2px;background:rgba(110,98,80,.18);border-radius:2px}
-.cl-dear{font-family:var(--display);font-style:italic;font-size:1.2rem;line-height:1;color:var(--olive-deep);margin-bottom:6px}
-.cl-sig{font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--rose);justify-self:end;margin-top:6px}
-.cl-front{position:absolute;inset:0;z-index:3;border-radius:0 0 4px 4px;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
-.cl-flap-wrap{position:absolute;left:0;right:0;top:0;height:54%;z-index:1;transform-origin:top center;transform:rotateX(180deg);filter:drop-shadow(0 5px 6px rgba(38,46,26,.35))}
-.cl-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%)}
-.cl-seal{position:absolute;z-index:5;left:50%;top:54%;width:84px;height:84px;margin:-42px 0 0 -42px;opacity:0;transform:scale(2.2);filter:drop-shadow(0 5px 7px rgba(70,25,30,.4))}
-.cl-seal svg{width:100%;height:100%;display:block}
-.cl-end{opacity:0;transform:translateY(12px);text-align:center}
-.cl-end .script{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.6rem,7vw,2rem);color:var(--olive-deep)}
 
 /* Timeline: two columns, alternating */
 .story{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;row-gap:0;align-items:start;grid-auto-rows:auto}
@@ -367,6 +350,42 @@ body:has(.intro:not(.gone)){overflow:hidden}
 .ev-place b{font-weight:500}
 .ev .btns{margin-top:4px}
 .ev .btn{padding:9px 16px;font-size:.84rem}
+
+/* Scroll: the whole letter unrolls as you read */
+.scroll-wrap{position:relative;margin-top:-30px;padding-top:14px;z-index:1;overflow-x:clip}
+.rod{position:relative;z-index:3;height:22px;margin-inline:max(0px, calc((100% - 676px) / 2));margin-bottom:-11px;border-radius:11px;
+  background:linear-gradient(to bottom,#9C7A52 0%,#C9A675 30%,#8A6640 62%,#5E4329 100%);box-shadow:0 5px 10px rgba(46,51,36,.3)}
+.rod::before,.rod::after{content:"";position:absolute;top:-5px;width:18px;height:32px;border-radius:9px;background:radial-gradient(circle at 40% 35%,#E3C489,#B8924A 55%,#7E5F2C)}
+.rod::before{left:-4px}.rod::after{right:-4px}
+
+.scroll-wrap{padding-bottom:0}
+.scroll-wrap > footer{position:relative;z-index:1}
+.rod-bottom{margin-top:-11px;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));will-change:transform}
+.scroll-body{position:relative;z-index:1}
+.roll-top{position:fixed;top:0;left:0;z-index:30;height:24px;border-radius:12px;pointer-events:none;opacity:0;will-change:transform,height;
+  background:linear-gradient(to bottom,#E7E1CE 0%,#FCFAF3 30%,#F2EDDF 52%,#D3CCB6 78%,#A9A28A 100%);
+  box-shadow:0 10px 16px rgba(46,51,36,.28),inset 0 -2px 3px rgba(80,70,50,.18)}
+.roll-top::before,.roll-top::after{content:"";position:absolute;top:50%;width:16px;height:calc(100% + 8px);transform:translateY(-50%);border-radius:8px;background:radial-gradient(circle at 40% 35%,#E3C489,#B8924A 55%,#7E5F2C)}
+.roll-top::before{left:-6px}.roll-top::after{right:-6px}
+.roll-seal{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;opacity:0;transform:scale(1.8);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 4px 6px rgba(70,25,30,.4))}
+.roll-seal svg{width:100%;height:100%;display:block}
+.roll-top.sealed .roll-seal{opacity:1;transform:scale(1)}
+.closed-msg{position:fixed;left:0;right:0;top:50%;z-index:29;transform:translateY(-60%) scale(.97);text-align:center;display:grid;gap:14px;justify-items:center;padding-left:max(24px, env(safe-area-inset-left,0px));padding-right:max(24px, env(safe-area-inset-right,0px));opacity:0;pointer-events:none;transition:opacity .9s ease .2s,transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.closed-msg.show{opacity:1;transform:translateY(-50%) scale(1)}
+.cm-mono{margin:0;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(4rem,20vw,5.5rem);line-height:.9;letter-spacing:-.04em;color:var(--olive-deep)}
+.cm-mono span{font-size:.42em;font-style:normal;color:var(--rose);margin:0 .06em;vertical-align:.6em}
+.cm-text{margin:0;max-width:30ch;font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.6;color:var(--muted)}
+.end-bg{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;will-change:opacity;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,.1) 62%,rgba(255,255,255,0) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.12'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(130% 90% at 40% 30%,#B3BB9F 0%,#9CA685 45%,#86916F 100%)}
+.end-bg svg.emb{position:absolute;inset:0;width:100%;height:100%}
+.end-bg .end-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh}
+.end-bg::after{content:"";position:absolute;inset:max(14px, env(safe-area-inset-top,0px)) 14px max(14px, env(safe-area-inset-bottom,0px));border:1px solid rgba(250,246,236,.45);pointer-events:none}
+.closed-msg .cm-mono{color:#2F3A22;text-shadow:0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(250,246,236,.35)}
+.closed-msg .cm-mono span{color:#8E2C3E}
+.closed-msg .cm-text{color:#FBF9F2;font-size:1.15rem;text-shadow:0 1px 1px rgba(40,50,30,.45),0 0 14px rgba(40,50,30,.25)}
 </style>
 </head>
 <body>
@@ -426,6 +445,9 @@ body:has(.intro:not(.gone)){overflow:hidden}
   </div>
 </header>
 
+<div class="scroll-wrap" id="scrollWrap">
+<div class="rod" aria-hidden="true"></div>
+<div class="scroll-body" id="scrollBody">
 <main class="letter">
   <section class="salute">
     <div class="wrap">
@@ -566,28 +588,28 @@ body:has(.intro:not(.gone)){overflow:hidden}
   </section>
 </main>
 
-<section class="closing" id="closing" aria-label="Gấp thư">
-  <div class="cl-sticky">
-    <div class="cl-env" id="clEnv">
-      <div class="cl-back"></div>
-      <div class="cl-letter" id="clLetter">
-        <p class="cl-dear">Thân gửi,</p>
-        <i></i><i></i><i></i><i></i><i style="width:60%"></i>
-        <p class="cl-sig">Linh &amp; Long</p>
-      </div>
-      <div class="cl-front"></div>
-      <div class="cl-flap-wrap" id="clFlap"><div class="cl-flap"></div></div>
-      <div class="cl-seal" id="clSeal"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="wax2" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#F6CFCC"/><stop offset=".32" stop-color="#DE9497"/><stop offset=".72" stop-color="#BC656E"/><stop offset="1" stop-color="#8C3E48"/></radialGradient><radialGradient id="waxIn2" cx=".62" cy=".68" r=".75"><stop offset="0" stop-color="#EDB3B3"/><stop offset="1" stop-color="#C77A80"/></radialGradient></defs><path d="M115.56 60.00 L116.36 61.48 L116.95 62.98 L117.29 64.51 L117.39 66.03 L117.26 67.54 L116.94 69.02 L116.47 70.47 L115.89 71.88 L115.25 73.26 L114.60 74.63 L113.95 75.98 L113.33 77.33 L112.73 78.67 L112.14 80.01 L111.53 81.34 L110.86 82.65 L110.12 83.91 L109.27 85.10 L108.30 86.22 L107.20 87.25 L105.98 88.18 L104.68 89.02 L103.32 89.77 L101.96 90.48 L100.63 91.18 L99.39 91.89 L98.26 92.68 L97.28 93.57 L96.46 94.60 L95.78 95.78 L95.22 97.11 L94.74 98.59 L94.31 100.17 L93.87 101.82 L93.36 103.48 L92.76 105.08 L92.01 106.58 L91.11 107.90 L90.04 109.02 L88.82 109.91 L87.45 110.56 L85.98 111.00 L84.44 111.23 L82.85 111.32 L81.25 111.31 L79.67 111.24 L78.12 111.17 L76.61 111.13 L75.15 111.14 L73.72 111.22 L72.33 111.35 L70.95 111.51 L69.58 111.67 L68.21 111.81 L66.83 111.88 L65.45 111.86 L64.07 111.74 L62.70 111.52 L61.34 111.21 L60.00 110.85 L58.68 110.49 L57.37 110.16 L56.07 109.91 L54.77 109.80 L53.44 109.85 L52.07 110.08 L50.65 110.47 L49.16 111.01 L47.60 111.65 L45.98 112.33 L44.31 112.98 L42.61 113.53 L40.91 113.92 L39.24 114.08 L37.64 113.97 L36.14 113.59 L34.76 112.92 L33.50 112.00 L32.39 110.86 L31.39 109.55 L30.50 108.15 L29.68 106.69 L28.90 105.25 L28.13 103.86 L27.34 102.56 L26.51 101.36 L25.62 100.25 L24.68 99.23 L23.68 98.27 L22.66 97.34 L21.64 96.40 L20.64 95.44 L19.69 94.43 L18.81 93.36 L18.00 92.23 L17.26 91.05 L16.58 89.84 L15.93 88.62 L15.27 87.41 L14.57 86.23 L13.79 85.09 L12.91 83.99 L11.91 82.94 L10.79 81.91 L9.58 80.89 L8.30 79.85 L7.01 78.76 L5.78 77.62 L4.66 76.39 L3.73 75.08 L3.03 73.68 L2.61 72.20 L2.50 70.66 L2.68 69.08 L3.13 67.49 L3.82 65.90 L4.68 64.35 L5.64 62.85 L6.62 61.40 L7.56 60.00 L8.40 58.65 L9.10 57.33 L9.63 56.04 L9.98 54.74 L10.19 53.44 L10.27 52.12 L10.28 50.78 L10.25 49.42 L10.24 48.05 L10.28 46.68 L10.40 45.31 L10.62 43.96 L10.93 42.62 L11.31 41.31 L11.75 40.01 L12.20 38.72 L12.64 37.41 L13.04 36.07 L13.39 34.69 L13.67 33.25 L13.90 31.75 L14.10 30.19 L14.32 28.60 L14.58 27.00 L14.95 25.43 L15.45 23.93 L16.14 22.54 L17.02 21.30 L18.12 20.25 L19.41 19.41 L20.88 18.77 L22.48 18.33 L24.17 18.05 L25.90 17.89 L27.62 17.80 L29.28 17.71 L30.84 17.57 L32.29 17.32 L33.61 16.94 L34.82 16.38 L35.92 15.65 L36.95 14.77 L37.94 13.76 L38.92 12.66 L39.92 11.53 L40.97 10.41 L42.07 9.36 L43.24 8.41 L44.48 7.59 L45.77 6.90 L47.12 6.33 L48.49 5.87 L49.90 5.48 L51.31 5.14 L52.73 4.80 L54.16 4.45 L55.60 4.07 L57.05 3.67 L58.51 3.25 L60.00 2.85 L61.51 2.52 L63.02 2.30 L64.55 2.25 L66.05 2.40 L67.53 2.78 L68.96 3.41 L70.33 4.28 L71.61 5.37 L72.81 6.64 L73.93 8.01 L74.98 9.43 L75.98 10.82 L76.96 12.11 L77.95 13.25 L78.97 14.19 L80.07 14.93 L81.25 15.44 L82.54 15.77 L83.92 15.95 L85.39 16.02 L86.93 16.06 L88.50 16.12 L90.07 16.24 L91.61 16.49 L93.09 16.88 L94.48 17.43 L95.76 18.13 L96.94 18.97 L98.03 19.93 L99.03 20.97 L99.98 22.06 L100.90 23.17 L101.82 24.29 L102.74 25.39 L103.68 26.48 L104.64 27.57 L105.59 28.67 L106.50 29.80 L107.35 30.98 L108.10 32.23 L108.70 33.56 L109.14 34.96 L109.39 36.44 L109.46 37.98 L109.36 39.56 L109.13 41.14 L108.82 42.71 L108.49 44.24 L108.21 45.72 L108.05 47.13 L108.05 48.47 L108.25 49.74 L108.69 50.98 L109.35 52.18 L110.21 53.39 L111.23 54.62 L112.35 55.88 L113.49 57.20 L114.58 58.57Z" fill="url(#wax2)"/><circle cx="60" cy="60" r="39" fill="url(#waxIn2)" stroke="#A85461" stroke-width="3"/><circle cx="60" cy="60" r="41.5" fill="none" stroke="rgba(255,235,235,.55)" stroke-width="1"/><text x="60" y="71" text-anchor="middle" font-family="Great Vibes, cursive" font-size="31" fill="rgba(255,235,235,.6)">L&amp;L</text><text x="60" y="70" text-anchor="middle" font-family="Great Vibes, cursive" font-size="31" fill="#9B4652">L&amp;L</text></svg></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="mono" aria-hidden="true">L<span class="amp">&amp;</span>L</div>
-    <p data-i18n="footer">Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi.</p>
-  </div>
-</footer>
+</div>
+<div class="rod rod-bottom" id="rodBottom" aria-hidden="true"></div>
+</div>
+<div class="end-bg" id="endBg" aria-hidden="true">
+  <svg class="emb" id="embEnd"></svg>
+  <svg class="end-hills" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <pattern id="eh1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(40,50,28,.28)" stroke-width=".6"/></pattern>
+      <pattern id="eh2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)"><line x1="0" y1="0" x2="0" y2="5" stroke="rgba(40,50,28,.3)" stroke-width=".6"/></pattern>
+    </defs>
+    <path d="M0 70 C70 78 130 110 205 170 L0 170Z" fill="rgba(255,255,255,.2)"/>
+    <path d="M0 70 C70 78 130 110 205 170 L0 170Z" fill="url(#eh1)"/>
+    <path d="M400 60 C330 72 262 108 190 170 L400 170Z" fill="rgba(40,50,28,.18)"/>
+    <path d="M400 60 C330 72 262 108 190 170 L400 170Z" fill="url(#eh2)"/>
+    <path d="M58 96 L64 97 L70 150 L52 150Z" fill="rgba(255,255,255,.45)"/>
+    <path d="M0 70 C70 78 130 110 205 170 M400 60 C330 72 262 108 190 170" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+  </svg>
+</div>
+<div class="roll-top" id="rollTop" aria-hidden="true"><span class="roll-seal"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="wax3" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#F6CFCC"/><stop offset=".32" stop-color="#DE9497"/><stop offset=".72" stop-color="#BC656E"/><stop offset="1" stop-color="#8C3E48"/></radialGradient></defs><circle cx="60" cy="60" r="55" fill="url(#wax3)"/><circle cx="60" cy="60" r="39" fill="#D98A90" stroke="#A85461" stroke-width="3"/><text x="60" y="70" text-anchor="middle" font-family="Great Vibes, cursive" font-size="31" fill="#9B4652">L&amp;L</text></svg></span></div>
+<div class="closed-msg" id="closedMsg" aria-live="polite">
+  <p class="cm-mono" aria-hidden="true">L<span>&amp;</span>L</p>
+  <p class="cm-text" data-i18n="footer">Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi.</p>
 </div>
 
 <script>
@@ -1558,10 +1580,11 @@ function render(t, poster) {
 
   // Tên khách
   function renderGuest(){
-    var slug = decodeURIComponent((location.hash || "").slice(1)).toLowerCase();
+    var raw = ""; try{ raw = decodeURIComponent((location.hash || "").slice(1)).replace(/\+/g," ").trim(); }catch(e){ raw = (location.hash || "").slice(1); }
+    var slug = raw.toLowerCase();
     var el = document.getElementById("guestName");
     if(slug && slug !== "rsvp" && slug !== "event"){
-      el.textContent = GUESTS[slug] || slug.split("-").map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(" ");
+      el.textContent = GUESTS[slug] || (raw !== slug ? raw.replace(/-/g," ") : slug.split(/[-\s]+/).map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(" "));
       document.getElementById("introGuest").textContent = el.textContent;
       document.getElementById("dearName").textContent = el.textContent;
       var n = document.getElementById("rName"); if(n && !n.value) n.value = el.textContent;
@@ -1750,7 +1773,7 @@ function render(t, poster) {
       mk("path",{d:"M0 "+H+"L"+(W*.44)+" "+(H*.54)+"M"+W+" "+H+"L"+(W*.56)+" "+(H*.54),stroke:c[0],"stroke-width":1.2,fill:"none"},g);
     });
   }
-  buildEmboss(document.getElementById("embB"),5); buildEmboss(document.getElementById("embF"),17);
+  buildEmboss(document.getElementById("embB"),5); buildEmboss(document.getElementById("embF"),17); buildEmboss(document.getElementById("embEnd"),29);
 
   var vlT=document.querySelector(".vl-title");
   function vlTick(t){ function sm(a,b,x){ x=Math.min(1,Math.max(0,(x-a)/(b-a))); return x*x*(3-2*x); }
@@ -1792,26 +1815,9 @@ function render(t, poster) {
 
   // Hiệu ứng đọc thư: hiện dần từng đoạn
   if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rv.unobserve(e.target); } }); },{threshold:.12});
+    var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); rv.unobserve(e.target); } }); },{threshold:.05,rootMargin:"0px 0px -16% 0px"});
     document.querySelectorAll(".letter > section > .wrap > *").forEach(function(el){ el.classList.add("reveal-pre"); rv.observe(el); });
   }
-  // Gấp thư ở cuối trang
-  (function(){
-    var cl=document.getElementById("closing"), L=document.getElementById("clLetter"), F=document.getElementById("clFlap"), S=document.getElementById("clSeal");
-    function c01(v){ return v<0?0:v>1?1:v; }
-    function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
-    function apply(p){
-      var a=ease(c01(p/.42)), b=ease(c01((p-.44)/.24)), c=c01((p-.7)/.14), d=c01((p-.86)/.12);
-      L.style.transform="translateY("+(-72+72*a).toFixed(2)+"%)";
-      var ang=180*(1-b); F.style.transform="rotateX("+ang.toFixed(1)+"deg)"; F.style.zIndex=ang>90?1:4;
-      S.style.opacity=c.toFixed(2); S.style.transform="scale("+(2.2-1.2*ease(c)).toFixed(3)+")";
-    }
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ apply(1); return; }
-    var ticking=false;
-    function upd(){ ticking=false; var r=cl.getBoundingClientRect(), tot=cl.offsetHeight-innerHeight; apply(tot>0?c01(-r.top/tot):1); }
-    addEventListener("scroll",function(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
-    addEventListener("resize",upd); upd();
-  })();
 
   // Cuộn ngang ảnh trong dòng thời gian
   document.querySelectorAll(".mcar").forEach(function(c){
@@ -1822,6 +1828,51 @@ function render(t, poster) {
     tr.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"){e.preventDefault();go(1);} if(e.key==="ArrowLeft"){e.preventDefault();go(-1);} });
     tr.addEventListener("scroll",function(){ ct.textContent=(idx()+1)+" / "+n; },{passive:true});
   });
+
+  // Cuộn thư: cuộn giấy dưới mở dần trang thư theo cuộn trang và dừng ở cuối trang;
+  // tới cuối thì cuộn giấy phía trên cuộn xuống đóng thư lại
+  (function(){
+    var body=document.getElementById("scrollBody"), rt=document.getElementById("rollTop"), rb=document.getElementById("rodBottom"), msg=document.getElementById("closedMsg"), eb=document.getElementById("endBg");
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var clipTop=0, clipBot=0, full=false, p=0, target=0, raf=0, last=0, tick=false;
+    function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+    function applyClip(){ body.style.clipPath=(clipTop||clipBot)?"inset("+clipTop.toFixed(1)+"px 0 "+clipBot.toFixed(1)+"px 0)":""; }
+    function unroll(){
+      var r=body.getBoundingClientRect(), H=body.offsetHeight, line=innerHeight-16;
+      var reveal=Math.min(H, Math.max(140, line-r.top));
+      full=reveal>=H-2; clipBot=H-reveal;
+      rb.style.transform="translateY("+(reveal-H).toFixed(1)+"px)";
+    }
+    function closing(){
+      if(p<=0){ rt.style.opacity="0"; clipTop=0; rt.classList.remove("sealed"); msg.classList.remove("show"); eb.style.opacity="0"; return; }
+      var q=Math.min(1,Math.max(0,(p-.1)/.7)); eb.style.opacity=(q*q*(3-2*q)).toFixed(3);
+      var br=rb.getBoundingClientRect(), wr=body.getBoundingClientRect(), e=ease(p);
+      var h=24+16*e, y0=-h, y1=br.top-h+6, y=y0+(y1-y0)*e;
+      rt.style.opacity="1"; rt.style.height=h.toFixed(1)+"px";
+      rt.style.left=(br.left-2)+"px"; rt.style.width=(br.width+4)+"px";
+      rt.style.transform="translateY("+y.toFixed(1)+"px)";
+      clipTop=Math.max(0, y+h/2-wr.top);
+      rt.classList.toggle("sealed", p>.98); msg.classList.toggle("show", p>.9);
+    }
+    function draw(){ unroll(); closing(); applyClip(); }
+    function step(now){
+      var dt=Math.min(.05,(now-last)/1000); last=now;
+      p+=(target>p?1:-1)*dt*(target>p?1/2.2:1/0.6);
+      if((target===1&&p>=1)||(target===0&&p<=0)){ p=target; raf=0; draw(); return; }
+      draw(); raf=requestAnimationFrame(step);
+    }
+    function setTarget(t){ if(t===target) return; target=t; if(!raf){ last=performance.now(); raf=requestAnimationFrame(step); } }
+    function onScroll(){
+      tick=false; unroll();
+      var br=rb.getBoundingClientRect();
+      if(full && br.bottom<=innerHeight+2) setTarget(1); else if(!full) setTarget(0);
+      if(!raf){ closing(); applyClip(); }
+    }
+    addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(onScroll); } },{passive:true});
+    addEventListener("resize",onScroll); window.addEventListener("load",onScroll);
+    if("ResizeObserver" in window) new ResizeObserver(onScroll).observe(body);
+    onScroll();
+  })();
 
   counted = counted || false;
   applyLang();
